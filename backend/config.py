@@ -32,7 +32,11 @@ class Config:
     JWT_ALGORITHM = 'HS256'
 
     # CORS Configuration
-    CORS_ORIGINS = os.environ.get('CORS_ORIGINS', 'http://localhost:3000,http://localhost:5500,http://127.0.0.1:5500,http://127.0.0.1:5501').split(',')
+    _raw_cors = os.environ.get('CORS_ORIGINS', '*').strip()
+    if _raw_cors == '*':
+        CORS_ORIGINS = '*'
+    else:
+        CORS_ORIGINS = [origin.strip() for origin in _raw_cors.split(',') if origin.strip()]
     CORS_ALLOW_CREDENTIALS = True
 
     # Email Configuration (SMTP)
@@ -89,7 +93,8 @@ config_by_name = {
 }
 
 
-def get_config():
+def get_config(env=None):
     """Get configuration based on environment"""
-    env = os.environ.get('FLASK_ENV', 'development')
+    if env is None:
+        env = os.environ.get('FLASK_ENV', 'development')
     return config_by_name.get(env, DevelopmentConfig)

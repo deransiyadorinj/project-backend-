@@ -25,16 +25,16 @@ class TourBooking(BaseModel, db.Model):
     phone = db.Column(db.String(20), nullable=False, index=True)
     email = db.Column(db.String(100))
     trip_type = db.Column(
-    db.Enum(
-        'Family Tour',
-        'Honeymoon Package',
-        'Pilgrimage Tour',
-        'Corporate Travel',
-        'Weekend Getaway',
-        'Custom Tour'
-    ),
-    nullable=False
-)
+        db.Enum(
+            'family_tour',
+            'honeymoon_package',
+            'pilgrimage_tour',
+            'corporate_travel',
+            'weekend_getaway',
+            'custom_tour'
+        ),
+        nullable=False
+    )
     
     from_location = db.Column(db.String(200), nullable=False)
     destination = db.Column(db.String(200), nullable=False)
@@ -42,19 +42,18 @@ class TourBooking(BaseModel, db.Model):
     return_date = db.Column(db.Date)
     passenger_count = db.Column(db.Integer, nullable=False)
     vehicle_preference = db.Column(
-    db.Enum(
-        'any',
-        'sedan',
-        'innova',
-        'fortuner',
-        'tempo_traveller',
-        'mini_bus',
-        'luxury_coach',
-        'volvo_sleeper',
-        'volvo_multi_axle'
-    ),
-    default='any'
-)
+        db.Enum(
+            'any',
+            'sedan',
+            'innova',
+            'fortuner',
+            'tempo_traveller',
+            'mini_bus',
+            'luxury_coach',
+            'volvo_sleeper'
+        ),
+        default='any'
+    )
     
     special_requirements = db.Column(db.Text)
     tour_package_id = db.Column(db.Integer, db.ForeignKey('tour_packages.id', ondelete='SET NULL'))

@@ -11,7 +11,7 @@ def validate_email(email):
         return False, 'Email is required'
 
     try:
-        email_validate(email)
+        email_validate(email, check_deliverability=False)
         return True, None
     except EmailNotValidError as e:
         return False, str(e)

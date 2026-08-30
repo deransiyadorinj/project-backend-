@@ -1,0 +1,5 @@
+ALTER USER 'root'@'localhost' IDENTIFIED BY '$Libin2607';
+ALTER USER 'root'@'127.0.0.1' IDENTIFIED BY '$Libin2607';
+FLUSH PRIVILEGES;
+SHOW GRANTS FOR 'root'@'localhost';
+SHOW GRANTS FOR 'root'@'127.0.0.1';

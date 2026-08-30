@@ -3,7 +3,9 @@ Error Handlers Middleware
 """
 from flask import jsonify, Blueprint
 from werkzeug.exceptions import HTTPException
+from sqlalchemy.exc import SQLAlchemyError, OperationalError
 import traceback
+import sys
 
 errors_bp = Blueprint('errors', __name__)
 
@@ -124,9 +126,35 @@ def register_error_handlers(app):
             'error': 'UNPROCESSABLE_ENTITY'
         }), 422
 
+    @app.errorhandler(SQLAlchemyError)
+    def handle_db_error(error):
+        # Print actual exception to terminal for instant debugging
+        print("\n" + "=" * 60, file=sys.stderr)
+        print("DATABASE EXCEPTION CAUGHT:", file=sys.stderr)
+        traceback.print_exc(file=sys.stderr)
+        print("=" * 60 + "\n", file=sys.stderr)
+        app.logger.error(f'Database error: {traceback.format_exc()}')
+
+        # Rollback any active transaction
+        try:
+            from models import db
+            db.session.rollback()
+        except Exception:
+            pass
+
+        return jsonify({
+            'success': False,
+            'message': 'Database connection failed or error executing query',
+            'error': 'DATABASE_ERROR'
+        }), 500
+
     @app.errorhandler(500)
     def handle_internal_error(error):
         # Log the error for debugging
+        print("\n" + "=" * 60, file=sys.stderr)
+        print(f"INTERNAL SERVER ERROR: {str(error)}", file=sys.stderr)
+        traceback.print_exc(file=sys.stderr)
+        print("=" * 60 + "\n", file=sys.stderr)
         app.logger.error(f'Internal server error: {str(error)}')
         return jsonify({
             'success': False,
@@ -136,10 +164,13 @@ def register_error_handlers(app):
 
     @app.errorhandler(Exception)
     def handle_generic_error(error):
-        # Log the full traceback for debugging
+        # Log the full traceback for debugging and print to terminal
+        print("\n" + "=" * 60, file=sys.stderr)
+        print(f"UNEXPECTED ERROR: {str(error)}", file=sys.stderr)
+        traceback.print_exc(file=sys.stderr)
+        print("=" * 60 + "\n", file=sys.stderr)
         app.logger.error(f'Unexpected error: {traceback.format_exc()}')
 
-        # Return generic error message (don't expose internal details in production)
         message = str(error) if app.debug else 'An unexpected error occurred.'
         return jsonify({
             'success': False,

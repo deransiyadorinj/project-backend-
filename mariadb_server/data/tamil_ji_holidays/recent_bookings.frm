@@ -1,0 +1,16 @@
+TYPE=VIEW
+query=select \'tour\' AS `type`,`tamil_ji_holidays`.`tour_bookings`.`id` AS `id`,`tamil_ji_holidays`.`tour_bookings`.`booking_reference` AS `booking_reference`,`tamil_ji_holidays`.`tour_bookings`.`full_name` AS `full_name`,`tamil_ji_holidays`.`tour_bookings`.`phone` AS `phone`,`tamil_ji_holidays`.`tour_bookings`.`destination` AS `destination`,`tamil_ji_holidays`.`tour_bookings`.`travel_date` AS `date`,`tamil_ji_holidays`.`tour_bookings`.`status` AS `status`,`tamil_ji_holidays`.`tour_bookings`.`created_at` AS `created_at` from `tamil_ji_holidays`.`tour_bookings` union all select \'vehicle\' AS `type`,`tamil_ji_holidays`.`vehicle_bookings`.`id` AS `id`,`tamil_ji_holidays`.`vehicle_bookings`.`booking_reference` AS `booking_reference`,`tamil_ji_holidays`.`vehicle_bookings`.`full_name` AS `full_name`,`tamil_ji_holidays`.`vehicle_bookings`.`phone` AS `phone`,`tamil_ji_holidays`.`vehicle_bookings`.`pickup_location` AS `destination`,`tamil_ji_holidays`.`vehicle_bookings`.`pickup_date` AS `date`,`tamil_ji_holidays`.`vehicle_bookings`.`status` AS `status`,`tamil_ji_holidays`.`vehicle_bookings`.`created_at` AS `created_at` from `tamil_ji_holidays`.`vehicle_bookings` order by `created_at` desc limit 20
+md5=5d7fe76f4cfed2752effdfba7353409b
+updatable=0
+algorithm=0
+definer_user=root
+definer_host=localhost
+suid=2
+with_check_option=0
+timestamp=0001787384708659755
+create-version=2
+source=SELECT \'tour\' AS type, id, booking_reference, full_name, phone, destination, travel_date AS date, status, created_at\nFROM tour_bookings\nUNION ALL\nSELECT \'vehicle\' AS type, id, booking_reference, full_name, phone, pickup_location AS destination, pickup_date AS date, status, created_at\nFROM vehicle_bookings\nORDER BY created_at DESC\nLIMIT 20
+client_cs_name=utf8mb4
+connection_cl_name=utf8mb4_general_ci
+view_body_utf8=select \'tour\' AS `type`,`tamil_ji_holidays`.`tour_bookings`.`id` AS `id`,`tamil_ji_holidays`.`tour_bookings`.`booking_reference` AS `booking_reference`,`tamil_ji_holidays`.`tour_bookings`.`full_name` AS `full_name`,`tamil_ji_holidays`.`tour_bookings`.`phone` AS `phone`,`tamil_ji_holidays`.`tour_bookings`.`destination` AS `destination`,`tamil_ji_holidays`.`tour_bookings`.`travel_date` AS `date`,`tamil_ji_holidays`.`tour_bookings`.`status` AS `status`,`tamil_ji_holidays`.`tour_bookings`.`created_at` AS `created_at` from `tamil_ji_holidays`.`tour_bookings` union all select \'vehicle\' AS `type`,`tamil_ji_holidays`.`vehicle_bookings`.`id` AS `id`,`tamil_ji_holidays`.`vehicle_bookings`.`booking_reference` AS `booking_reference`,`tamil_ji_holidays`.`vehicle_bookings`.`full_name` AS `full_name`,`tamil_ji_holidays`.`vehicle_bookings`.`phone` AS `phone`,`tamil_ji_holidays`.`vehicle_bookings`.`pickup_location` AS `destination`,`tamil_ji_holidays`.`vehicle_bookings`.`pickup_date` AS `date`,`tamil_ji_holidays`.`vehicle_bookings`.`status` AS `status`,`tamil_ji_holidays`.`vehicle_bookings`.`created_at` AS `created_at` from `tamil_ji_holidays`.`vehicle_bookings` order by `created_at` desc limit 20
+mariadb-version=101108

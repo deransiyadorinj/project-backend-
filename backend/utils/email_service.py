@@ -13,8 +13,29 @@ def init_mail(app):
     mail.init_app(app)
 
 
+def is_email_configured():
+    """Check if valid email configuration is present"""
+    try:
+        username = current_app.config.get('MAIL_USERNAME')
+        password = current_app.config.get('MAIL_PASSWORD')
+        if not username or not password:
+            return False
+        # Check if placeholder / dummy values
+        str_user = str(username).lower()
+        str_pass = str(password).lower()
+        if 'your-email' in str_user or 'your-app-password' in str_pass or 'example.com' in str_user:
+            return False
+        return True
+    except Exception:
+        return False
+
+
 def send_email(to_email, subject, body, html_body=None):
-    """Send email using Flask-Mail"""
+    """Send email using Flask-Mail safely without blocking if not configured"""
+    if not is_email_configured():
+        current_app.logger.info(f"Skipping email to {to_email} (SMTP credentials not configured or placeholder).")
+        return True, 'Email skipped (credentials not configured)'
+
     try:
         msg = Message(
             subject=subject,

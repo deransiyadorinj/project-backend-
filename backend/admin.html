@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Records Dashboard | Tamil Ji Holidays</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d9531e;
+            --primary-dark: #b84012;
+            --primary-light: #fff3ec;
+            --secondary: #0f172a;
+            --accent: #2563eb;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --warning: #d97706;
+            --warning-bg: #fef3c7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --info: #0284c7;
+            --info-bg: #e0f2fe;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius-md: 10px;
+            --radius-lg: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* Top Header */
+        header.dashboard-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-badge {
+            background: linear-gradient(135deg, #ff6b35 0%, #d9531e 100%);
+            color: white;
+            font-weight: 800;
+            font-size: 1.25rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(217, 83, 30, 0.35);
+            letter-spacing: 0.5px;
+        }
+
+        .brand-titles h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-titles p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #94a3b8;
+        }
+
+        .status-pill.connected .status-indicator {
+            background-color: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        .status-pill.disconnected .status-indicator {
+            background-color: #ef4444;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b35 0%, #d9531e 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(217, 83, 30, 0.3);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+        }
+
+        /* Main Container */
+        .main-content {
+            max-width: 1400px;
+            margin: 1.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Stat Summary Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem 1.5rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(217, 83, 30, 0.2);
+        }
+
+        .stat-info h3 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .stat-info .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-card.tours .stat-icon { background: #fee2e2; color: #dc2626; }
+        .stat-card.vehicles .stat-icon { background: #e0f2fe; color: #0284c7; }
+        .stat-card.quotes .stat-icon { background: #fef3c7; color: #d97706; }
+        .stat-card.contacts .stat-icon { background: #dcfce7; color: #16a34a; }
+
+        /* Navigation Tabs */
+        .tabs-nav {
+            display: flex;
+            gap: 8px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 3px;
+        }
+
+        .tab-badge {
+            background: #e2e8f0;
+            color: var(--text-main);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .tab-btn.active .tab-badge {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Section Container */
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border);
+            background-color: #fafbfc;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .section-title p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .section-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input {
+            padding: 7px 12px 7px 32px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-family: inherit;
+            width: 220px;
+            transition: all 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(217, 83, 30, 0.15);
+            width: 260px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 10px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            pointer-events: none;
+        }
+
+        /* Table Styling */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table.records-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.88rem;
+        }
+
+        table.records-table th {
+            background-color: #f1f5f9;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        table.records-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            color: var(--text-main);
+        }
+
+        table.records-table tbody tr {
+            transition: background-color 0.15s ease;
+        }
+
+        table.records-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .record-ref {
+            font-family: ui-monospace, monospace;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: var(--primary-light);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            display: inline-block;
+        }
+
+        .customer-info .cust-name {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .customer-info .cust-contact {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .route-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 500;
+        }
+
+        .route-arrow {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .date-display {
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        .time-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: capitalize;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-pending { background-color: var(--warning-bg); color: var(--warning); border: 1px solid #fde68a; }
+        .badge-confirmed, .badge-resolved, .badge-accepted { background-color: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
+        .badge-completed, .badge-replied { background-color: var(--info-bg); color: var(--info); border: 1px solid #bae6fd; }
+        .badge-cancelled, .badge-rejected, .badge-spam { background-color: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+        .badge-unread { background-color: #fee2e2; color: #b91c1c; font-weight: 800; }
+        .badge-read { background-color: #f1f5f9; color: var(--text-muted); }
+        .badge-quoted { background-color: #ede9fe; color: #6d28d9; border: 1px solid #ddd6fe; }
+
+        /* Empty State */
+        .empty-state {
+            padding: 3.5rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            opacity: 0.7;
+        }
+
+        .empty-state h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .empty-state p {
+            font-size: 0.88rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Loading State */
+        .loading-state {
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .spinner {
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 12px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Details Modal */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 650px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.95);
+            transition: transform 0.2s ease;
+        }
+
+        .modal-backdrop.show .modal-container {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .modal-header h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .modal-close-btn {
+            background: #f1f5f9;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .modal-close-btn:hover {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .detail-group-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .detail-item .value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        .detail-message-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            color: #334155;
+            margin-top: 6px;
+        }
+
+        /* Footer */
+        footer.dashboard-footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            background: #ffffff;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header.dashboard-header {
+                padding: 1rem;
+            }
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .main-content {
+                padding: 0 1rem;
+            }
+            .search-box input {
+                width: 100%;
+            }
+            .search-box input:focus {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <header class="dashboard-header">
+        <div class="header-container">
+            <div class="brand-section">
+                <div class="brand-badge">TJ</div>
+                <div class="brand-titles">
+                    <h1>Tamil Ji Holidays &mdash; Admin Records</h1>
+                    <p>Madurai, Tamil Nadu &bull; Booking & Inquiry Management</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="status-pill" id="apiStatusPill">
+                    <span class="status-indicator"></span>
+                    <span id="apiStatusText">Checking API...</span>
+                </div>
+                <button class="btn btn-primary btn-sm" id="globalRefreshBtn" onclick="refreshAllData()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                    Refresh All
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Stat Summary Cards -->
+        <div class="stats-grid">
+            <div class="stat-card tours" id="statCardTours" onclick="switchTab('tours')">
+                <div class="stat-info">
+                    <h3>Tour Bookings</h3>
+                    <div class="stat-value" id="tourCount">--</div>
+                </div>
+                <div class="stat-icon">🗺️</div>
+            </div>
+
+            <div class="stat-card vehicles" id="statCardVehicles" onclick="switchTab('vehicles')">
+                <div class="stat-info">
+                    <h3>Vehicle Bookings</h3>
+                    <div class="stat-value" id="vehicleCount">--</div>
+                </div>
+                <div class="stat-icon">🚗</div>
+            </div>
+
+            <div class="stat-card quotes" id="statCardQuotes" onclick="switchTab('quotes')">
+                <div class="stat-info">
+                    <h3>Quick Quotes</h3>
+                    <div class="stat-value" id="quoteCount">--</div>
+                </div>
+                <div class="stat-icon">💬</div>
+            </div>
+
+            <div class="stat-card contacts" id="statCardContacts" onclick="switchTab('contacts')">
+                <div class="stat-info">
+                    <h3>Contact Messages</h3>
+                    <div class="stat-value" id="contactCount">--</div>
+                </div>
+                <div class="stat-icon">✉️</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs-nav">
+            <button class="tab-btn active" id="tabBtnAll" onclick="switchTab('all')">
+                <span>📋 All Records</span>
+            </button>
+            <button class="tab-btn" id="tabBtnTours" onclick="switchTab('tours')">
+                <span>🗺️ Tour Bookings</span>
+                <span class="tab-badge" id="badgeTours">0</span>
+            </button>
+            <button class="tab-btn" id="tabBtnVehicles" onclick="switchTab('vehicles')">
+                <span>🚗 Vehicle Bookings</span>
+                <span class="tab-badge" id="badgeVehicles">0</span>
+            </button>
+            <button class="tab-btn" id="tabBtnQuotes" onclick="switchTab('quotes')">
+                <span>💬 Quick Quotes</span>
+                <span class="tab-badge" id="badgeQuotes">0</span>
+            </button>
+            <button class="tab-btn" id="tabBtnContacts" onclick="switchTab('contacts')">
+                <span>✉️ Contact Messages</span>
+                <span class="tab-badge" id="badgeContacts">0</span>
+            </button>
+        </div>
+
+        <!-- Section 1: Tour Bookings -->
+        <section class="section-card" id="sectionTours">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>🗺️ Tour Bookings</h2>
+                    <p>Holiday & tour package reservations (Newest First)</p>
+                </div>
+                <div class="section-controls">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search tour bookings..." onkeyup="filterTable('tours', this.value)">
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="loadTourBookings()">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="records-table" id="toursTable">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Customer</th>
+                            <th>Trip Type</th>
+                            <th>Destination</th>
+                            <th>Travel Dates</th>
+                            <th>Pax</th>
+                            <th>Vehicle Pref</th>
+                            <th>Status</th>
+                            <th>Booked On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="toursTableBody">
+                        <!-- Dynamic rows inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="toursEmpty" class="empty-state" style="display: none;">
+                <div class="empty-icon">🏖️</div>
+                <h3>No Tour Bookings Found</h3>
+                <p>New tour package bookings submitted from customer forms will appear here.</p>
+            </div>
+            <div id="toursLoading" class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading tour bookings...</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Vehicle Bookings -->
+        <section class="section-card" id="sectionVehicles">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>🚗 Vehicle Bookings</h2>
+                    <p>Car, tempo & bus rental reservations (Newest First)</p>
+                </div>
+                <div class="section-controls">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search vehicle rentals..." onkeyup="filterTable('vehicles', this.value)">
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="loadVehicleBookings()">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="records-table" id="vehiclesTable">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Customer</th>
+                            <th>Vehicle Type</th>
+                            <th>Rental Type</th>
+                            <th>Route</th>
+                            <th>Pickup Date/Time</th>
+                            <th>Est. KM & Cost</th>
+                            <th>Status</th>
+                            <th>Booked On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vehiclesTableBody">
+                        <!-- Dynamic rows inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="vehiclesEmpty" class="empty-state" style="display: none;">
+                <div class="empty-icon">🚖</div>
+                <h3>No Vehicle Bookings Found</h3>
+                <p>Vehicle rental bookings will appear here once submitted.</p>
+            </div>
+            <div id="vehiclesLoading" class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading vehicle bookings...</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Quick Quotes -->
+        <section class="section-card" id="sectionQuotes">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>💬 Quick Quote Requests</h2>
+                    <p>Custom trip quotation requests (Newest First)</p>
+                </div>
+                <div class="section-controls">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search quote requests..." onkeyup="filterTable('quotes', this.value)">
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="loadQuoteRequests()">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="records-table" id="quotesTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Phone / Email</th>
+                            <th>Destination</th>
+                            <th>Group Size</th>
+                            <th>Travel Date</th>
+                            <th>Est. Budget</th>
+                            <th>Status</th>
+                            <th>Submitted On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quotesTableBody">
+                        <!-- Dynamic rows inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="quotesEmpty" class="empty-state" style="display: none;">
+                <div class="empty-icon">📝</div>
+                <h3>No Quote Requests Found</h3>
+                <p>Customer inquiries submitted from the Quick Quote form will show up here.</p>
+            </div>
+            <div id="quotesLoading" class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading quote requests...</p>
+            </div>
+        </section>
+
+        <!-- Section 4: Contact Messages -->
+        <section class="section-card" id="sectionContacts">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>✉️ Contact & Query Messages</h2>
+                    <p>Inquiries and queries submitted via Contact Us form (Newest First)</p>
+                </div>
+                <div class="section-controls">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search contact messages..." onkeyup="filterTable('contacts', this.value)">
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="loadContactMessages()">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="records-table" id="contactsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Sender Name</th>
+                            <th>Phone / Email</th>
+                            <th>Subject</th>
+                            <th>Message Preview</th>
+                            <th>Status</th>
+                            <th>Received On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contactsTableBody">
+                        <!-- Dynamic rows inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="contactsEmpty" class="empty-state" style="display: none;">
+                <div class="empty-icon">📬</div>
+                <h3>No Contact Messages Found</h3>
+                <p>Messages submitted through the contact page will appear here.</p>
+            </div>
+            <div id="contactsLoading" class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading contact messages...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Details Modal -->
+    <div class="modal-backdrop" id="detailsModal" onclick="if(event.target === this) closeModal()">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle">Record Details</h3>
+                <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamically filled -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <p>&copy; 2026 Tamil Ji Holidays. All Rights Reserved &bull; Backend: Flask & MariaDB &bull; Read-Only Admin Portal</p>
+    </footer>
+
+    <!-- Frontend Logic -->
+    <script>
+        // API Base URL detection
+        const API_BASE = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+            ? (window.location.origin.includes(':5000') ? window.location.origin + '/api' : 'http://127.0.0.1:5000/api')
+            : 'http://127.0.0.1:5000/api';
+
+        // State cache for search & modals
+        const state = {
+            tours: [],
+            vehicles: [],
+            quotes: [],
+            contacts: []
+        };
+
+        // Utility: Format Date
+        function formatDate(dateStr, withTime = false) {
+            if (!dateStr) return '—';
+            try {
+                const date = new Date(dateStr);
+                if (isNaN(date.getTime())) return dateStr;
+                const options = { year: 'numeric', month: 'short', day: 'numeric' };
+                if (withTime) {
+                    options.hour = '2-digit';
+                    options.minute = '2-digit';
+                }
+                return date.toLocaleDateString('en-IN', options);
+            } catch (e) {
+                return dateStr;
+            }
+        }
+
+        // Utility: Format Currency
+        function formatCurrency(amount) {
+            if (amount === null || amount === undefined || isNaN(amount)) return '—';
+            return '₹' + Number(amount).toLocaleString('en-IN');
+        }
+
+        // Utility: Format Status Badge
+        function getStatusBadge(status) {
+            const s = (status || 'pending').toLowerCase();
+            return `<span class="badge badge-${s}">${escapeHtml(s.replace(/_/g, ' '))}</span>`;
+        }
+
+        // Utility: Escape HTML
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return '';
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Utility: Check API Health
+        async function checkApiHealth() {
+            const pill = document.getElementById('apiStatusPill');
+            const text = document.getElementById('apiStatusText');
+            try {
+                const res = await fetch(`${API_BASE.replace('/api', '')}/health`, { method: 'GET' });
+                if (res.ok) {
+                    pill.className = 'status-pill connected';
+                    text.textContent = 'API Connected';
+                } else {
+                    pill.className = 'status-pill disconnected';
+                    text.textContent = 'API Error (' + res.status + ')';
+                }
+            } catch (err) {
+                pill.className = 'status-pill disconnected';
+                text.textContent = 'API Offline (Check Flask)';
+            }
+        }
+
+        // ==================== LOAD TOUR BOOKINGS ====================
+        async function loadTourBookings() {
+            const tbody = document.getElementById('toursTableBody');
+            const loading = document.getElementById('toursLoading');
+            const empty = document.getElementById('toursEmpty');
+            const countElem = document.getElementById('tourCount');
+            const badgeElem = document.getElementById('badgeTours');
+
+            loading.style.display = 'block';
+            empty.style.display = 'none';
+
+            try {
+                const res = await fetch(`${API_BASE}/tour-bookings?per_page=100&all=1`);
+                const data = await res.json();
+
+                if (data.success && data.data && Array.isArray(data.data.items)) {
+                    state.tours = data.data.items;
+                    renderTourBookings(state.tours);
+                    countElem.textContent = state.tours.length;
+                    badgeElem.textContent = state.tours.length;
+                } else {
+                    state.tours = [];
+                    renderTourBookings([]);
+                    countElem.textContent = '0';
+                    badgeElem.textContent = '0';
+                }
+            } catch (err) {
+                console.error('Failed to load tour bookings:', err);
+                tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#dc2626; padding:2rem;">⚠️ Failed to load tour bookings. Make sure backend is running.</td></tr>`;
+                countElem.textContent = '!';
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        function renderTourBookings(items) {
+            const tbody = document.getElementById('toursTableBody');
+            const empty = document.getElementById('toursEmpty');
+
+            if (!items || items.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            tbody.innerHTML = items.map((b, idx) => `
+                <tr>
+                    <td><span class="record-ref">${escapeHtml(b.booking_reference)}</span></td>
+                    <td>
+                        <div class="customer-info">
+                            <div class="cust-name">${escapeHtml(b.full_name)}</div>
+                            <div class="cust-contact">📞 ${escapeHtml(b.phone)} ${b.email ? `&bull; ✉️ ${escapeHtml(b.email)}` : ''}</div>
+                        </div>
+                    </td>
+                    <td><span class="badge" style="background:#f1f5f9; color:#475569;">${escapeHtml((b.trip_type || '').replace(/_/g, ' '))}</span></td>
+                    <td>
+                        <div class="route-pill">
+                            <span>${escapeHtml(b.from_location || 'Madurai')}</span>
+                            <span class="route-arrow">&rarr;</span>
+                            <strong>${escapeHtml(b.destination)}</strong>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="date-display">${formatDate(b.travel_date)}</div>
+                        ${b.return_date ? `<div class="time-sub">Return: ${formatDate(b.return_date)}</div>` : ''}
+                    </td>
+                    <td><strong>${b.passenger_count || 1}</strong></td>
+                    <td><span class="badge" style="background:#ede9fe; color:#5b21b6;">${escapeHtml((b.vehicle_preference || 'any').toUpperCase())}</span></td>
+                    <td>${getStatusBadge(b.status)}</td>
+                    <td>
+                        <div class="date-display">${formatDate(b.created_at, true)}</div>
+                    </td>
+                    <td>
+                        <button class="btn btn-outline btn-sm" onclick="viewTourDetails(${idx})">Details</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== LOAD VEHICLE BOOKINGS ====================
+        async function loadVehicleBookings() {
+            const tbody = document.getElementById('vehiclesTableBody');
+            const loading = document.getElementById('vehiclesLoading');
+            const empty = document.getElementById('vehiclesEmpty');
+            const countElem = document.getElementById('vehicleCount');
+            const badgeElem = document.getElementById('badgeVehicles');
+
+            loading.style.display = 'block';
+            empty.style.display = 'none';
+
+            try {
+                const res = await fetch(`${API_BASE}/vehicle-bookings?per_page=100&all=1`);
+                const data = await res.json();
+
+                if (data.success && data.data && Array.isArray(data.data.items)) {
+                    state.vehicles = data.data.items;
+                    renderVehicleBookings(state.vehicles);
+                    countElem.textContent = state.vehicles.length;
+                    badgeElem.textContent = state.vehicles.length;
+                } else {
+                    state.vehicles = [];
+                    renderVehicleBookings([]);
+                    countElem.textContent = '0';
+                    badgeElem.textContent = '0';
+                }
+            } catch (err) {
+                console.error('Failed to load vehicle bookings:', err);
+                tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#dc2626; padding:2rem;">⚠️ Failed to load vehicle bookings.</td></tr>`;
+                countElem.textContent = '!';
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        function renderVehicleBookings(items) {
+            const tbody = document.getElementById('vehiclesTableBody');
+            const empty = document.getElementById('vehiclesEmpty');
+
+            if (!items || items.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            tbody.innerHTML = items.map((b, idx) => `
+                <tr>
+                    <td><span class="record-ref">${escapeHtml(b.booking_reference)}</span></td>
+                    <td>
+                        <div class="customer-info">
+                            <div class="cust-name">${escapeHtml(b.full_name)}</div>
+                            <div class="cust-contact">📞 ${escapeHtml(b.phone)} ${b.email ? `&bull; ✉️ ${escapeHtml(b.email)}` : ''}</div>
+                        </div>
+                    </td>
+                    <td><span class="badge" style="background:#e0f2fe; color:#0369a1; font-weight:700;">${escapeHtml((b.vehicle_type || '').toUpperCase())}</span></td>
+                    <td><span style="font-size:0.8rem; color:#475569;">${escapeHtml((b.rental_type || '').replace(/_/g, ' '))}</span></td>
+                    <td>
+                        <div class="route-pill">
+                            <span>${escapeHtml(b.pickup_location)}</span>
+                            ${b.drop_location ? `<span class="route-arrow">&rarr;</span><span>${escapeHtml(b.drop_location)}</span>` : ''}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="date-display">${formatDate(b.pickup_date)}</div>
+                        ${b.pickup_time ? `<div class="time-sub">⏰ ${escapeHtml(b.pickup_time)}</div>` : ''}
+                    </td>
+                    <td>
+                        <div>${b.estimated_km ? b.estimated_km + ' km' : '—'}</div>
+                        <div class="time-sub" style="font-weight:600; color:#059669;">${formatCurrency(b.estimated_cost)}</div>
+                    </td>
+                    <td>${getStatusBadge(b.status)}</td>
+                    <td>
+                        <div class="date-display">${formatDate(b.created_at, true)}</div>
+                    </td>
+                    <td>
+                        <button class="btn btn-outline btn-sm" onclick="viewVehicleDetails(${idx})">Details</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== LOAD QUICK QUOTES ====================
+        async function loadQuoteRequests() {
+            const tbody = document.getElementById('quotesTableBody');
+            const loading = document.getElementById('quotesLoading');
+            const empty = document.getElementById('quotesEmpty');
+            const countElem = document.getElementById('quoteCount');
+            const badgeElem = document.getElementById('badgeQuotes');
+
+            loading.style.display = 'block';
+            empty.style.display = 'none';
+
+            try {
+                const res = await fetch(`${API_BASE}/quotes?per_page=100`);
+                const data = await res.json();
+
+                if (data.success && data.data && Array.isArray(data.data.items)) {
+                    state.quotes = data.data.items;
+                    renderQuoteRequests(state.quotes);
+                    countElem.textContent = state.quotes.length;
+                    badgeElem.textContent = state.quotes.length;
+                } else {
+                    state.quotes = [];
+                    renderQuoteRequests([]);
+                    countElem.textContent = '0';
+                    badgeElem.textContent = '0';
+                }
+            } catch (err) {
+                console.error('Failed to load quotes:', err);
+                tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#dc2626; padding:2rem;">⚠️ Failed to load quote requests.</td></tr>`;
+                countElem.textContent = '!';
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        function renderQuoteRequests(items) {
+            const tbody = document.getElementById('quotesTableBody');
+            const empty = document.getElementById('quotesEmpty');
+
+            if (!items || items.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            tbody.innerHTML = items.map((q, idx) => `
+                <tr>
+                    <td><strong>#${q.id}</strong></td>
+                    <td><div class="cust-name">${escapeHtml(q.name)}</div></td>
+                    <td>
+                        <div class="cust-contact">📞 ${escapeHtml(q.phone)}</div>
+                        ${q.email ? `<div class="cust-contact">✉️ ${escapeHtml(q.email)}</div>` : ''}
+                    </td>
+                    <td><strong>${escapeHtml(q.destination)}</strong></td>
+                    <td>${q.group_size ? `${q.group_size} persons` : '—'}</td>
+                    <td>${formatDate(q.travel_date)}</td>
+                    <td><strong style="color:#059669;">${formatCurrency(q.estimated_budget)}</strong></td>
+                    <td>${getStatusBadge(q.status)}</td>
+                    <td>
+                        <div class="date-display">${formatDate(q.created_at, true)}</div>
+                    </td>
+                    <td>
+                        <button class="btn btn-outline btn-sm" onclick="viewQuoteDetails(${idx})">Details</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== LOAD CONTACT MESSAGES ====================
+        async function loadContactMessages() {
+            const tbody = document.getElementById('contactsTableBody');
+            const loading = document.getElementById('contactsLoading');
+            const empty = document.getElementById('contactsEmpty');
+            const countElem = document.getElementById('contactCount');
+            const badgeElem = document.getElementById('badgeContacts');
+
+            loading.style.display = 'block';
+            empty.style.display = 'none';
+
+            try {
+                const res = await fetch(`${API_BASE}/contact?per_page=100`);
+                const data = await res.json();
+
+                if (data.success && data.data && Array.isArray(data.data.items)) {
+                    state.contacts = data.data.items;
+                    renderContactMessages(state.contacts);
+                    countElem.textContent = state.contacts.length;
+                    badgeElem.textContent = state.contacts.length;
+                } else {
+                    state.contacts = [];
+                    renderContactMessages([]);
+                    countElem.textContent = '0';
+                    badgeElem.textContent = '0';
+                }
+            } catch (err) {
+                console.error('Failed to load contact messages:', err);
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#dc2626; padding:2rem;">⚠️ Failed to load contact messages.</td></tr>`;
+                countElem.textContent = '!';
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        function renderContactMessages(items) {
+            const tbody = document.getElementById('contactsTableBody');
+            const empty = document.getElementById('contactsEmpty');
+
+            if (!items || items.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            tbody.innerHTML = items.map((c, idx) => `
+                <tr>
+                    <td><strong>#${c.id}</strong></td>
+                    <td><div class="cust-name">${escapeHtml(c.name)}</div></td>
+                    <td>
+                        <div class="cust-contact">📞 ${escapeHtml(c.phone)}</div>
+                        ${c.email ? `<div class="cust-contact">✉️ ${escapeHtml(c.email)}</div>` : ''}
+                    </td>
+                    <td><span class="badge" style="background:#e0e7ff; color:#3730a3;">${escapeHtml((c.subject || '').replace(/_/g, ' '))}</span></td>
+                    <td style="max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        ${escapeHtml(c.message)}
+                    </td>
+                    <td>${getStatusBadge(c.status)}</td>
+                    <td>
+                        <div class="date-display">${formatDate(c.created_at, true)}</div>
+                    </td>
+                    <td>
+                        <button class="btn btn-outline btn-sm" onclick="viewContactDetails(${idx})">Read</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== FILTER / SEARCH ====================
+        function filterTable(type, query) {
+            const q = query.toLowerCase().trim();
+            if (type === 'tours') {
+                const filtered = state.tours.filter(item => 
+                    (item.booking_reference && item.booking_reference.toLowerCase().includes(q)) ||
+                    (item.full_name && item.full_name.toLowerCase().includes(q)) ||
+                    (item.phone && item.phone.includes(q)) ||
+                    (item.destination && item.destination.toLowerCase().includes(q)) ||
+                    (item.trip_type && item.trip_type.toLowerCase().includes(q)) ||
+                    (item.status && item.status.toLowerCase().includes(q))
+                );
+                renderTourBookings(filtered);
+            } else if (type === 'vehicles') {
+                const filtered = state.vehicles.filter(item => 
+                    (item.booking_reference && item.booking_reference.toLowerCase().includes(q)) ||
+                    (item.full_name && item.full_name.toLowerCase().includes(q)) ||
+                    (item.phone && item.phone.includes(q)) ||
+                    (item.vehicle_type && item.vehicle_type.toLowerCase().includes(q)) ||
+                    (item.pickup_location && item.pickup_location.toLowerCase().includes(q)) ||
+                    (item.drop_location && item.drop_location.toLowerCase().includes(q))
+                );
+                renderVehicleBookings(filtered);
+            } else if (type === 'quotes') {
+                const filtered = state.quotes.filter(item => 
+                    (item.name && item.name.toLowerCase().includes(q)) ||
+                    (item.phone && item.phone.includes(q)) ||
+                    (item.destination && item.destination.toLowerCase().includes(q)) ||
+                    (item.description && item.description.toLowerCase().includes(q))
+                );
+                renderQuoteRequests(filtered);
+            } else if (type === 'contacts') {
+                const filtered = state.contacts.filter(item => 
+                    (item.name && item.name.toLowerCase().includes(q)) ||
+                    (item.phone && item.phone.includes(q)) ||
+                    (item.email && item.email.toLowerCase().includes(q)) ||
+                    (item.subject && item.subject.toLowerCase().includes(q)) ||
+                    (item.message && item.message.toLowerCase().includes(q))
+                );
+                renderContactMessages(filtered);
+            }
+        }
+
+        // ==================== TAB SWITCHING ====================
+        function switchTab(tabId) {
+            // Update Tab Buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.stat-card').forEach(card => card.classList.remove('active'));
+
+            const sections = {
+                tours: document.getElementById('sectionTours'),
+                vehicles: document.getElementById('sectionVehicles'),
+                quotes: document.getElementById('sectionQuotes'),
+                contacts: document.getElementById('sectionContacts')
+            };
+
+            if (tabId === 'all') {
+                document.getElementById('tabBtnAll').classList.add('active');
+                Object.values(sections).forEach(s => s.style.display = 'block');
+            } else {
+                const btnMap = {
+                    tours: document.getElementById('tabBtnTours'),
+                    vehicles: document.getElementById('tabBtnVehicles'),
+                    quotes: document.getElementById('tabBtnQuotes'),
+                    contacts: document.getElementById('tabBtnContacts')
+                };
+                const statMap = {
+                    tours: document.getElementById('statCardTours'),
+                    vehicles: document.getElementById('statCardVehicles'),
+                    quotes: document.getElementById('statCardQuotes'),
+                    contacts: document.getElementById('statCardContacts')
+                };
+
+                if (btnMap[tabId]) btnMap[tabId].classList.add('active');
+                if (statMap[tabId]) statMap[tabId].classList.add('active');
+
+                Object.keys(sections).forEach(key => {
+                    sections[key].style.display = (key === tabId) ? 'block' : 'none';
+                });
+            }
+        }
+
+        // ==================== DETAIL MODALS ====================
+        function openModal(title, contentHtml) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = contentHtml;
+            document.getElementById('detailsModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('detailsModal').classList.remove('show');
+        }
+
+        function viewTourDetails(index) {
+            const b = state.tours[index];
+            if (!b) return;
+            const html = `
+                <div class="detail-group-grid">
+                    <div class="detail-item"><label>Booking Reference</label><div class="value"><span class="record-ref">${escapeHtml(b.booking_reference)}</span></div></div>
+                    <div class="detail-item"><label>Status</label><div class="value">${getStatusBadge(b.status)}</div></div>
+                    <div class="detail-item"><label>Customer Name</label><div class="value">${escapeHtml(b.full_name)}</div></div>
+                    <div class="detail-item"><label>Phone Number</label><div class="value">📞 ${escapeHtml(b.phone)}</div></div>
+                    <div class="detail-item"><label>Email Address</label><div class="value">✉️ ${escapeHtml(b.email || 'None')}</div></div>
+                    <div class="detail-item"><label>Trip Type</label><div class="value">${escapeHtml((b.trip_type || '').replace(/_/g, ' '))}</div></div>
+                    <div class="detail-item"><label>From Location</label><div class="value">${escapeHtml(b.from_location || 'Madurai')}</div></div>
+                    <div class="detail-item"><label>Destination</label><div class="value">${escapeHtml(b.destination)}</div></div>
+                    <div class="detail-item"><label>Travel Date</label><div class="value">${formatDate(b.travel_date)}</div></div>
+                    <div class="detail-item"><label>Return Date</label><div class="value">${formatDate(b.return_date)}</div></div>
+                    <div class="detail-item"><label>Passengers</label><div class="value">${b.passenger_count || 1} Persons</div></div>
+                    <div class="detail-item"><label>Vehicle Preference</label><div class="value">${escapeHtml((b.vehicle_preference || 'any').toUpperCase())}</div></div>
+                    <div class="detail-item"><label>Payment Status</label><div class="value">${escapeHtml((b.payment_status || 'pending').toUpperCase())}</div></div>
+                    <div class="detail-item"><label>Created At</label><div class="value">${formatDate(b.created_at, true)}</div></div>
+                </div>
+                ${b.special_requirements ? `
+                    <div style="margin-top:1rem;">
+                        <label style="font-size:0.75rem; font-weight:600; text-transform:uppercase; color:var(--text-muted);">Special Requirements</label>
+                        <div class="detail-message-box">${escapeHtml(b.special_requirements)}</div>
+                    </div>
+                ` : ''}
+            `;
+            openModal(`Tour Booking - ${b.booking_reference}`, html);
+        }
+
+        function viewVehicleDetails(index) {
+            const b = state.vehicles[index];
+            if (!b) return;
+            const html = `
+                <div class="detail-group-grid">
+                    <div class="detail-item"><label>Booking Reference</label><div class="value"><span class="record-ref">${escapeHtml(b.booking_reference)}</span></div></div>
+                    <div class="detail-item"><label>Status</label><div class="value">${getStatusBadge(b.status)}</div></div>
+                    <div class="detail-item"><label>Customer Name</label><div class="value">${escapeHtml(b.full_name)}</div></div>
+                    <div class="detail-item"><label>Phone Number</label><div class="value">📞 ${escapeHtml(b.phone)}</div></div>
+                    <div class="detail-item"><label>Email Address</label><div class="value">✉️ ${escapeHtml(b.email || 'None')}</div></div>
+                    <div class="detail-item"><label>Vehicle Type</label><div class="value">${escapeHtml((b.vehicle_type || '').toUpperCase())}</div></div>
+                    <div class="detail-item"><label>Rental Type</label><div class="value">${escapeHtml((b.rental_type || '').replace(/_/g, ' '))}</div></div>
+                    <div class="detail-item"><label>Pickup Location</label><div class="value">${escapeHtml(b.pickup_location)}</div></div>
+                    <div class="detail-item"><label>Drop Location</label><div class="value">${escapeHtml(b.drop_location || 'Same / As per itinerary')}</div></div>
+                    <div class="detail-item"><label>Pickup Date & Time</label><div class="value">${formatDate(b.pickup_date)} ${b.pickup_time || ''}</div></div>
+                    <div class="detail-item"><label>Estimated KM</label><div class="value">${b.estimated_km ? b.estimated_km + ' km' : '—'}</div></div>
+                    <div class="detail-item"><label>Estimated Cost</label><div class="value" style="color:#059669;">${formatCurrency(b.estimated_cost)}</div></div>
+                    <div class="detail-item"><label>Created At</label><div class="value">${formatDate(b.created_at, true)}</div></div>
+                </div>
+                ${b.additional_notes ? `
+                    <div style="margin-top:1rem;">
+                        <label style="font-size:0.75rem; font-weight:600; text-transform:uppercase; color:var(--text-muted);">Additional Notes</label>
+                        <div class="detail-message-box">${escapeHtml(b.additional_notes)}</div>
+                    </div>
+                ` : ''}
+            `;
+            openModal(`Vehicle Booking - ${b.booking_reference}`, html);
+        }
+
+        function viewQuoteDetails(index) {
+            const q = state.quotes[index];
+            if (!q) return;
+            const html = `
+                <div class="detail-group-grid">
+                    <div class="detail-item"><label>Quote Request ID</label><div class="value">#${q.id}</div></div>
+                    <div class="detail-item"><label>Status</label><div class="value">${getStatusBadge(q.status)}</div></div>
+                    <div class="detail-item"><label>Name</label><div class="value">${escapeHtml(q.name)}</div></div>
+                    <div class="detail-item"><label>Phone Number</label><div class="value">📞 ${escapeHtml(q.phone)}</div></div>
+                    <div class="detail-item"><label>Email Address</label><div class="value">✉️ ${escapeHtml(q.email || 'None')}</div></div>
+                    <div class="detail-item"><label>Destination</label><div class="value">${escapeHtml(q.destination)}</div></div>
+                    <div class="detail-item"><label>Group Size</label><div class="value">${q.group_size ? q.group_size + ' Persons' : '—'}</div></div>
+                    <div class="detail-item"><label>Travel Date</label><div class="value">${formatDate(q.travel_date)}</div></div>
+                    <div class="detail-item"><label>Estimated Budget</label><div class="value" style="color:#059669;">${formatCurrency(q.estimated_budget)}</div></div>
+                    <div class="detail-item"><label>Submitted On</label><div class="value">${formatDate(q.created_at, true)}</div></div>
+                </div>
+                ${q.description ? `
+                    <div style="margin-top:1rem;">
+                        <label style="font-size:0.75rem; font-weight:600; text-transform:uppercase; color:var(--text-muted);">Trip Description & Requirements</label>
+                        <div class="detail-message-box">${escapeHtml(q.description)}</div>
+                    </div>
+                ` : ''}
+            `;
+            openModal(`Quick Quote Request #${q.id} - ${q.destination}`, html);
+        }
+
+        function viewContactDetails(index) {
+            const c = state.contacts[index];
+            if (!c) return;
+            const html = `
+                <div class="detail-group-grid">
+                    <div class="detail-item"><label>Message ID</label><div class="value">#${c.id}</div></div>
+                    <div class="detail-item"><label>Status</label><div class="value">${getStatusBadge(c.status)}</div></div>
+                    <div class="detail-item"><label>Sender Name</label><div class="value">${escapeHtml(c.name)}</div></div>
+                    <div class="detail-item"><label>Phone Number</label><div class="value">📞 ${escapeHtml(c.phone)}</div></div>
+                    <div class="detail-item"><label>Email Address</label><div class="value">✉️ ${escapeHtml(c.email || 'None')}</div></div>
+                    <div class="detail-item"><label>Subject</label><div class="value">${escapeHtml((c.subject || '').replace(/_/g, ' '))}</div></div>
+                    <div class="detail-item"><label>Received On</label><div class="value">${formatDate(c.created_at, true)}</div></div>
+                </div>
+                <div style="margin-top:1rem;">
+                    <label style="font-size:0.75rem; font-weight:600; text-transform:uppercase; color:var(--text-muted);">Message Body</label>
+                    <div class="detail-message-box">${escapeHtml(c.message)}</div>
+                </div>
+            `;
+            openModal(`Contact Message #${c.id} from ${c.name}`, html);
+        }
+
+        // ==================== GLOBAL REFRESH ====================
+        async function refreshAllData() {
+            const btn = document.getElementById('globalRefreshBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner" style="width:12px;height:12px;margin:0;border-width:2px;"></span> Refreshing...`;
+
+            await checkApiHealth();
+            await Promise.all([
+                loadTourBookings(),
+                loadVehicleBookings(),
+                loadQuoteRequests(),
+                loadContactMessages()
+            ]);
+
+            btn.disabled = false;
+            btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg> Refresh All`;
+        }
+
+        // Keyboard escape to close modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            refreshAllData();
+        });
+    </script>
+</body>
+</html>

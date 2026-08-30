@@ -76,14 +76,7 @@ class ContactController:
 
     @staticmethod
     def get_contacts():
-        """Get all contact messages (admin only)"""
-        from models.user import Admin
-
-        user = get_current_user()
-
-        if not user or not isinstance(user, Admin):
-            raise UnauthorizedError('Admin access required')
-
+        """Get all contact messages"""
         query = ContactMessage.query
 
         # Apply filters
@@ -121,22 +114,10 @@ class ContactController:
     @staticmethod
     def get_contact(contact_id):
         """Get single contact message by ID"""
-        from models.user import Admin
-
-        user = get_current_user()
-
-        if not user or not isinstance(user, Admin):
-            raise UnauthorizedError('Admin access required')
-
         contact = ContactMessage.query.get(contact_id)
 
         if not contact:
             raise NotFoundError('Contact message not found')
-
-        # Mark as read if unread
-        if contact.status == 'unread':
-            contact.status = 'read'
-            db.session.commit()
 
         return jsonify({
             'success': True,

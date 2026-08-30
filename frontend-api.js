@@ -5,7 +5,7 @@
 
 // API Configuration
 const API_CONFIG = {
-    BASE_URL: 'http://localhost:5000/api',
+    BASE_URL: 'http://127.0.0.1:5000/api',
     TIMEOUT: 30000
 };
 
@@ -256,6 +256,12 @@ class TamilJiAPI {
         });
     }
 
+    // Get quote requests
+    async getQuotes(params = {}) {
+        const query = new URLSearchParams(params).toString();
+        return this.request(`/quotes${query ? '?' + query : ''}`);
+    }
+
     // Get user's quotes
     async getMyQuotes() {
         return this.request('/my-quotes');
@@ -275,6 +281,12 @@ class TamilJiAPI {
                 message: contactData.message
             })
         });
+    }
+
+    // Get contact messages
+    async getContacts(params = {}) {
+        const query = new URLSearchParams(params).toString();
+        return this.request(`/contact${query ? '?' + query : ''}`);
     }
 
     // ==================== PACKAGE ENDPOINTS ====================
@@ -433,13 +445,16 @@ async function handleVehicleBookingSubmit(e) {
         const formData = {
             full_name: form.querySelector('[name="full_name"]')?.value,
             phone: form.querySelector('[name="phone"]')?.value,
+            email: form.querySelector('[name="email"]')?.value,
             vehicle_type: form.querySelector('[name="vehicle_type"]')?.value,
             rental_type: form.querySelector('[name="rental_type"]')?.value,
             pickup_location: form.querySelector('[name="pickup_location"]')?.value,
             drop_location: form.querySelector('[name="drop_location"]')?.value,
             pickup_date: form.querySelector('[name="pickup_date"]')?.value,
+            pickup_time: form.querySelector('[name="pickup_time"]')?.value,
             passenger_count: form.querySelector('[name="passenger_count"]')?.value,
-            additional_notes: form.querySelector('[name="notes"]')?.value
+            estimated_km: form.querySelector('[name="estimated_km"]')?.value,
+            additional_notes: form.querySelector('[name="additional_notes"]')?.value
         };
 
         const response = await api.createVehicleBooking(formData);
@@ -470,10 +485,12 @@ async function handleQuoteSubmit(e) {
         const formData = {
             name: form.querySelector('[name="name"]')?.value,
             phone: form.querySelector('[name="phone"]')?.value,
+            email: form.querySelector('[name="email"]')?.value,
             destination: form.querySelector('[name="destination"]')?.value,
             group_size: form.querySelector('[name="group_size"]')?.value,
             travel_date: form.querySelector('[name="travel_date"]')?.value,
-            description: form.querySelector('[name="description"]')?.value
+            description: form.querySelector('[name="description"]')?.value,
+            estimated_budget: form.querySelector('[name="estimated_budget"]')?.value
         };
 
         const response = await api.submitQuote(formData);

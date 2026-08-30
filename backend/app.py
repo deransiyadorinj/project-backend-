@@ -5,7 +5,7 @@ Madurai Tamil Ji Holidays Travel Agency Backend API
 Author: Tamil Ji Holidays
 Version: 1.0.0
 """
-from flask import Flask, jsonify
+from flask import Flask, jsonify, send_from_directory
 from flask_cors import CORS
 from flask_mail import Mail
 from dotenv import load_dotenv
@@ -42,7 +42,7 @@ def create_app(config_name=None):
     if config_name is None:
         config_name = os.environ.get('FLASK_ENV', 'development')
 
-    config = get_config()
+    config = get_config(config_name)
     app.config.from_object(config)
 
     # Initialize extensions
@@ -51,6 +51,12 @@ def create_app(config_name=None):
     # CORS configuration
     CORS(app, resources={
         r"/api/*": {
+            "origins": config.CORS_ORIGINS,
+            "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+            "allow_headers": ["Content-Type", "Authorization", "X-Requested-With"],
+            "supports_credentials": True
+        },
+        r"/*": {
             "origins": config.CORS_ORIGINS,
             "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
             "allow_headers": ["Content-Type", "Authorization", "X-Requested-With"],
@@ -80,6 +86,26 @@ def create_app(config_name=None):
             'message': 'Tamil Ji Holidays API is running',
             'version': '1.0.0'
         })
+
+    # Admin Dashboard Page
+    @app.route('/admin', methods=['GET'])
+    @app.route('/admin.html', methods=['GET'])
+    def admin_page():
+        workspace_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+        backend_dir = os.path.abspath(os.path.dirname(__file__))
+        if os.path.exists(os.path.join(workspace_dir, 'admin.html')):
+            return send_from_directory(workspace_dir, 'admin.html')
+        elif os.path.exists(os.path.join(backend_dir, 'admin.html')):
+            return send_from_directory(backend_dir, 'admin.html')
+        return "Admin page not found", 404
+
+    # Serve frontend API script
+    @app.route('/frontend-api.js', methods=['GET'])
+    def serve_frontend_api():
+        workspace_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+        if os.path.exists(os.path.join(workspace_dir, 'frontend-api.js')):
+            return send_from_directory(workspace_dir, 'frontend-api.js', mimetype='application/javascript')
+        return "Not found", 404
 
     # API info endpoint
     @app.route('/api', methods=['GET'])

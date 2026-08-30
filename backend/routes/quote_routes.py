@@ -38,9 +38,9 @@ def create_quote():
 
 
 @quote_bp.route('/quotes', methods=['GET'])
-@admin_required
+@optional_auth
 def get_quotes():
-    """Get all quote requests (admin only)
+    """Get all quote requests
 
     Query Params:
         - page: Page number (default: 1)
@@ -61,7 +61,7 @@ def get_quotes():
 
 
 @quote_bp.route('/quotes/<int:quote_id>', methods=['GET'])
-@admin_required
+@optional_auth
 def get_quote(quote_id):
     """Get single quote request (admin only)
 

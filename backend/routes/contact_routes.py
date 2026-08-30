@@ -3,7 +3,7 @@ Contact Routes
 """
 from flask import Blueprint
 from controllers.contact_controller import ContactController
-from middleware.auth import admin_required
+from middleware.auth import admin_required, optional_auth
 
 contact_bp = Blueprint('contact', __name__, url_prefix='/api')
 
@@ -34,9 +34,9 @@ def submit_contact():
 
 
 @contact_bp.route('/contact', methods=['GET'])
-@admin_required
+@optional_auth
 def get_contacts():
-    """Get all contact messages (admin only)
+    """Get all contact messages
 
     Query Params:
         - page: Page number (default: 1)
@@ -58,7 +58,7 @@ def get_contacts():
 
 
 @contact_bp.route('/contact/<int:contact_id>', methods=['GET'])
-@admin_required
+@optional_auth
 def get_contact(contact_id):
     """Get single contact message (admin only)
 
